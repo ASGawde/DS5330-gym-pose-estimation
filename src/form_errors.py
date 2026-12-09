@@ -17,10 +17,10 @@ bone lengths and posture stay natural. The labels are still synthetic and this
 must be said in the report.
 """
 import numpy as np
-from scipy.signal import find_peaks
 
 from features import joint_angles, ANGLE_NAMES, resample
-from peak_baseline import SIGNAL
+from peak_baseline import rep_boundaries
+from signals import SIGNAL
 
 # Which end of the movement stays put in a partial rep.
 # "top": the extended position is kept and the bent end is cut short.
@@ -49,27 +49,9 @@ def main_angle(kp, exercise, smooth_frames=9):
 
 
 def split_reps(sig, prominence_frac, min_gap_frames):
-    """Cut a set into reps from its main angle.
-
-    The bent position of each rep is a valley of the angle (found like the peak
-    detection counter does). Rep boundaries are the highest point between two
-    valleys; the first and last rep are cut at the highest point within one
-    typical rep length before / after their valley.
-    Returns a list of (start, end) frame pairs, end exclusive.
-    """
-    span = np.percentile(sig, 95) - np.percentile(sig, 5)
-    valleys, _ = find_peaks(-sig, prominence=max(prominence_frac * span, 1e-3),
-                            distance=max(int(min_gap_frames), 1))
-    if len(valleys) == 0:
-        return []
-    typical = int(np.median(np.diff(valleys))) if len(valleys) > 1 else 2 * int(min_gap_frames)
-    bounds = [max(0, valleys[0] - typical) + int(np.argmax(sig[max(0, valleys[0] - typical):valleys[0] + 1]))]
-    for a, b in zip(valleys[:-1], valleys[1:]):
-        bounds.append(a + int(np.argmax(sig[a:b + 1])))
-    last = valleys[-1]
-    bounds.append(last + int(np.argmax(sig[last:min(len(sig), last + typical + 1)])))
-    reps = [(s, e + 1) for s, e in zip(bounds[:-1], bounds[1:]) if e - s >= 10]
-    return reps
+    """Keep peak-based rep slices long enough for form feature extraction."""
+    return [(a, b) for a, b in rep_boundaries(sig, prominence_frac, min_gap_frames)
+            if b - a >= 11]
 
 
 def make_partial(kp_rep, sig_rep, exercise, alpha, smooth_frames=5):
