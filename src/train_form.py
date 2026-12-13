@@ -169,7 +169,9 @@ def predict_cnn(models, feats, batch=256):
     return out / len(models)
 
 
-def train_one(train_reps, val_feats, val_y, seed, epochs, patience, batch=64, lr=2e-3):
+def train_one(train_reps, val_feats, val_y, seed, epochs, patience, batch=64, lr=2e-3,
+              *, alpha_sampler=fe.sample_alpha):
+    """Change only the training partials when testing another range sampler."""
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
     model = RepClassifier()
@@ -185,7 +187,8 @@ def train_one(train_reps, val_feats, val_y, seed, epochs, patience, batch=64, lr
             for j in order[i:i + batch]:
                 r = train_reps[j]
                 partial = int(rng.random() < 0.5)
-                kp, _ = labelled_copy(r, partial, rng)
+                alpha = alpha_sampler(rng) if partial else 1.0
+                kp, _ = labelled_copy(r, partial, rng, alpha=alpha)
                 feats.append(rep_features(augment(kp, rng), r["exercise"]))
                 ys.append(partial)
             loss = nn.functional.binary_cross_entropy_with_logits(

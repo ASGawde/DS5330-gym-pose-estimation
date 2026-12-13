@@ -23,13 +23,19 @@ def extract_signal(sample, *, joint=None, combine="mean", smooth_frames=9):
     The result contains one value in degrees per frame for each of four curves:
     left, right, raw (the two sides combined), and smooth (a moving average
     of raw). smooth_frames sets the width of that average in frames."""
+    return shared_angle_signal(mmfit_to_shared(sample["keypoints"]), sample["exercise"],
+                               joint=joint, combine=combine, smooth_frames=smooth_frames)
+
+
+def shared_angle_signal(keypoints, exercise, *, joint=None, combine="mean", smooth_frames=9):
+    """Build the same angle curves from the 12 joints shared by MM-Fit and BlazePose."""
     if combine not in ("mean", "min"):
         raise ValueError("combine must be 'mean' or 'min'")
     if not isinstance(smooth_frames, (int, np.integer)) or smooth_frames < 1 or smooth_frames % 2 == 0:
         raise ValueError("smooth_frames must be a positive odd integer")
 
-    names = SIGNAL[sample["exercise"]] if joint is None else [f"left_{joint}", f"right_{joint}"]
-    angles = joint_angles(mmfit_to_shared(sample["keypoints"]))
+    names = SIGNAL[exercise] if joint is None else [f"left_{joint}", f"right_{joint}"]
+    angles = joint_angles(keypoints)
     left, right = angles[:, [ANGLE_NAMES.index(name) for name in names]].T
     both = np.isfinite(left) & np.isfinite(right)
     combined = np.fmin(left, right)
@@ -38,7 +44,7 @@ def extract_signal(sample, *, joint=None, combine="mean", smooth_frames=9):
 
     valid = np.flatnonzero(np.isfinite(combined))
     if not valid.size:
-        raise ValueError(f"No usable joint angles for {sample['set_id']}")
+        raise ValueError(f"No usable joint angles for {exercise}")
     # Fill missing combined angles for filtering. Raw traces retain the gaps.
     filled = np.interp(np.arange(len(combined)), valid, combined[valid])
     padded = np.pad(filled, smooth_frames // 2, mode="edge")

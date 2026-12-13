@@ -50,8 +50,12 @@ def rep_boundaries(signal, prominence_frac, min_gap_frames):
 
 def counting_signal(sample):
     """Use a minimum at the moving end of a rep (lockout for shoulder presses)."""
-    angle = extract_signal(sample)["smooth"]
-    return -angle if sample["exercise"] == "dumbbell_shoulder_press" else angle
+    return orient_signal(extract_signal(sample)["smooth"], sample["exercise"])
+
+
+def orient_signal(angle, exercise):
+    """Count the overhead extension for presses and the deepest bend for other exercises."""
+    return -angle if exercise == "dumbbell_shoulder_press" else angle
 
 
 def fit(train_samples):

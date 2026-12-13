@@ -99,6 +99,25 @@ def view_noise(kp, view_deg, rng, sigma_image=0.02, sigma_depth=0.10):
     return (cam + noise) @ R
 
 
+SEVERITY_BANDS = {
+    "severe": (0.40, 0.60),
+    "moderate": (0.60, 0.80),
+    "subtle": (0.80, 0.95),
+}
+
+
+def sample_wide_alpha(rng):
+    """Choose each severity with equal probability, then sample within its range.
+
+    Use one random draw, just like the original sampler, so paired runs keep
+    the same augmentation and original-versus-partial random choices.
+    """
+    draw = rng.random() * len(SEVERITY_BANDS)
+    index = int(draw)
+    low, high = tuple(SEVERITY_BANDS.values())[index]
+    return float(low + (high - low) * (draw - index))
+
+
 def sample_alpha(rng):
     return float(rng.uniform(*ALPHA_RANGE))
 

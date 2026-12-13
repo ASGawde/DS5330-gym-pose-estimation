@@ -48,15 +48,34 @@ def augment(kp, rng):
     return kp + rng.normal(0, 0.02, kp.shape).astype(np.float32)
 
 
+class MaskedGroupNorm(nn.GroupNorm):
+    """Normalize each group over real frames only, keeping existing checkpoint keys."""
+
+    def forward(self, x, mask):
+        batch, channels, length = x.shape
+        groups = x.reshape(batch, self.num_groups, -1, length)
+        if x.dtype in (torch.float16, torch.bfloat16):
+            groups = groups.float()
+        valid = mask.unsqueeze(1).to(groups.dtype)
+        count = (valid.sum(-1, keepdim=True) * groups.size(2)).clamp_min(1)
+        mean = (groups * valid).sum((2, 3), keepdim=True) / count
+        centered = (groups - mean) * valid
+        variance = centered.square().sum((2, 3), keepdim=True) / count
+        normalized = (centered * torch.rsqrt(variance + self.eps)).reshape_as(x)
+        if self.affine:
+            normalized = normalized * self.weight[:, None] + self.bias[:, None]
+        return normalized.to(x.dtype) * mask
+
+
 class ResBlock(nn.Module):
     def __init__(self, ch, dilation, dropout):
         super().__init__()
         self.conv = nn.Conv1d(ch, ch, 5, padding=2 * dilation, dilation=dilation)
-        self.norm = nn.GroupNorm(8, ch)
+        self.norm = MaskedGroupNorm(8, ch)
         self.drop = nn.Dropout(dropout)
 
     def forward(self, x, mask):
-        return (x + self.drop(torch.relu(self.norm(self.conv(x))))) * mask
+        return (x + self.drop(torch.relu(self.norm(self.conv(x), mask)))) * mask
 
 
 class RepDensityNet(nn.Module):

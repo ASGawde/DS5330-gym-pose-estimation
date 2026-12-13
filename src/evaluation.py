@@ -87,6 +87,39 @@ def summarize(predictions, groups, methods=METHODS):
     return pd.DataFrame(rows)
 
 
+def compare_synthetic_form(path, baselines):
+    """Compare Arjun's range rule and classifier on their paired MM-Fit examples.
+
+    Label 1 means a synthetically shortened rep. CFRep's judge decisions have
+    a different meaning and belong in the separate CFRep analysis.
+    """
+    from form_baseline import form_metrics
+
+    data = pd.read_csv(path)
+    held = data.loc[data["split"].isin(HELD_OUT)].copy()
+    keys = ["split", "exercise", "set_id"]
+    pairs = keys + ["rep"]
+    if held.empty or held[pairs].isna().any().any():
+        raise ValueError("Expected held-out form examples with set and rep IDs")
+    if not held[["label", "model", "rom_rule"]].isin([0, 1]).all().all():
+        raise ValueError("Form labels and decisions must be 0 or 1")
+    if held.groupby(pairs)["label"].size().ne(2).any() or held.duplicated(pairs + ["label"]).any():
+        raise ValueError("Each rep needs one original and one synthetic example")
+    if set(held["split"]) != set(HELD_OUT) or not pd.MultiIndex.from_frame(
+            held[keys]).isin(pd.MultiIndex.from_frame(baselines[keys])).all():
+        raise ValueError("Check form prediction split, exercise and set IDs")
+
+    reports = []
+    for split, group in held.groupby("split"):
+        for exercise, rows in [("all", group), *group.groupby("exercise")]:
+            # Use the same binary scoring convention as the real-form report.
+            decisions = rows[["label", "rom_rule", "model"]].replace({0: "Accepted", 1: "Rejected"})
+            report = form_metrics(decisions["label"], decisions[["rom_rule", "model"]])
+            report["label"] = report["label"].map({"Accepted": "original", "Rejected": "partial"})
+            reports.append(report.assign(split=split, exercise=exercise))
+    return pd.concat(reports, ignore_index=True)
+
+
 def main():
     """Run the counting comparison and save the per-set predictions and summary tables as CSV files."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -95,6 +128,8 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--model-predictions", type=Path,
                         help="set_predictions.csv produced by train_counter.py")
+    parser.add_argument("--form-predictions", type=Path,
+                        help="Paired original and partial examples from train_form.py")
     args = parser.parse_args()
     predictions = evaluate(args.data)
     prefix = "baseline"
@@ -103,12 +138,17 @@ def main():
         predictions = attach_model_predictions(predictions, args.model_predictions)
         methods = (*methods, "neural")
         prefix = "comparison"
+    if args.form_predictions:
+        form_summary = compare_synthetic_form(args.form_predictions, predictions)
     summary = summarize(predictions, ["split"], methods)
     by_exercise = summarize(predictions, ["split", "exercise"], methods)
     args.out.mkdir(parents=True, exist_ok=True)
     predictions.to_csv(args.out / f"{prefix}_predictions.csv", index=False)
     summary.to_csv(args.out / f"{prefix}_metrics.csv", index=False)
     by_exercise.to_csv(args.out / f"{prefix}_metrics_by_exercise.csv", index=False)
+    if args.form_predictions:
+        form_summary.to_csv(args.out / "synthetic_form_comparison.csv", index=False)
+        print(form_summary[form_summary.exercise == "all"].round(4).to_string(index=False))
     print(summary.round(4).to_string(index=False))
     print(f"Saved predictions and metrics to {args.out.resolve()}")
 
