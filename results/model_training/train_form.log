@@ -1,0 +1,96 @@
+Loading MM-Fit from /content/drive/MyDrive/DS5330_Project/data/mm-fit
+Reps: train 1468, val 448, test 446, unseen_test 690
+
+Fitting range-of-motion thresholds on train...
+    squats 58 deg, pushups 42 deg, bicep_curls 43 deg, dumbbell_shoulder_press 36 deg, lunges 55 deg
+
+Training model 1 of 3
+    epoch   0  train loss 0.728  val loss 0.708  val acc 0.500
+    epoch   5  train loss 0.692  val loss 0.690  val acc 0.593
+    epoch  10  train loss 0.529  val loss 0.525  val acc 0.798
+    epoch  15  train loss 0.303  val loss 0.361  val acc 0.854
+    epoch  20  train loss 0.265  val loss 0.526  val acc 0.821
+    epoch  25  train loss 0.200  val loss 0.461  val acc 0.819
+    epoch  30  train loss 0.179  val loss 0.377  val acc 0.860
+    best val loss 0.321 at epoch 18
+    took 135s
+
+Training model 2 of 3
+    epoch   0  train loss 0.737  val loss 0.694  val acc 0.500
+    epoch   5  train loss 0.688  val loss 0.676  val acc 0.584
+    epoch  10  train loss 0.533  val loss 0.640  val acc 0.612
+    epoch  15  train loss 0.416  val loss 0.548  val acc 0.674
+    epoch  20  train loss 0.349  val loss 0.340  val acc 0.865
+    epoch  25  train loss 0.270  val loss 0.495  val acc 0.778
+    epoch  30  train loss 0.205  val loss 0.355  val acc 0.866
+    epoch  35  train loss 0.217  val loss 0.427  val acc 0.838
+    best val loss 0.312 at epoch 22
+    took 147s
+
+Training model 3 of 3
+    epoch   0  train loss 0.706  val loss 0.709  val acc 0.500
+    epoch   5  train loss 0.676  val loss 0.652  val acc 0.622
+    epoch  10  train loss 0.486  val loss 0.591  val acc 0.695
+    epoch  15  train loss 0.292  val loss 0.504  val acc 0.760
+    epoch  20  train loss 0.241  val loss 0.429  val acc 0.854
+    epoch  25  train loss 0.233  val loss 0.592  val acc 0.824
+    epoch  30  train loss 0.224  val loss 0.391  val acc 0.847
+    epoch  35  train loss 0.191  val loss 0.405  val acc 0.855
+    epoch  40  train loss 0.182  val loss 0.400  val acc 0.860
+    best val loss 0.295 at epoch 28
+    took 169s
+
+=== Form classification (correct vs partial range), per split ===
+      split  model_macroF1  model_acc  rom_rule_macroF1  rom_rule_acc
+        val          0.878      0.878             0.817         0.817
+       test          0.941      0.941             0.844         0.845
+unseen_test          0.862      0.862             0.822         0.822
+
+Unseen people (unseen_test): per-class precision / recall / F1 per exercise
+               exercise   method   class  precision  recall    f1   n
+                 squats    model correct      0.819   0.940 0.875 149
+                 squats    model partial      0.929   0.792 0.855 149
+                 squats rom_rule correct      0.810   1.000 0.895 149
+                 squats rom_rule partial      1.000   0.765 0.867 149
+                pushups    model correct      0.651   0.750 0.697 152
+                pushups    model partial      0.705   0.599 0.648 152
+                pushups rom_rule correct      0.844   0.428 0.568 152
+                pushups rom_rule partial      0.617   0.921 0.739 152
+dumbbell_shoulder_press    model correct      0.883   1.000 0.938 106
+dumbbell_shoulder_press    model partial      1.000   0.868 0.929 106
+dumbbell_shoulder_press rom_rule correct      0.802   0.991 0.886 106
+dumbbell_shoulder_press rom_rule partial      0.988   0.755 0.856 106
+                 lunges    model correct      0.892   0.987 0.937 150
+                 lunges    model partial      0.985   0.880 0.930 150
+                 lunges rom_rule correct      0.739   1.000 0.850 150
+                 lunges rom_rule partial      1.000   0.647 0.785 150
+            bicep_curls    model correct      1.000   0.872 0.932 133
+            bicep_curls    model partial      0.887   1.000 0.940 133
+            bicep_curls rom_rule correct      0.972   0.789 0.871 133
+            bicep_curls rom_rule partial      0.823   0.977 0.893 133
+                    ALL    model correct      0.834   0.904 0.868 690
+                    ALL    model partial      0.896   0.820 0.856 690
+                    ALL rom_rule correct      0.817   0.832 0.824 690
+                    ALL rom_rule partial      0.829   0.813 0.821 690
+
+Unseen people: recall on partial reps by how much range was kept (lower = more obvious)
+              model  rom_rule
+kept_range                   
+(0.399, 0.5]  0.974     1.000
+(0.5, 0.6]    0.870     0.966
+(0.6, 0.7]    0.841     0.756
+(0.7, 0.8]    0.629     0.570
+
+Speed test on unseen_test (sets replayed slower / faster):
+speed  model_macroF1  model_acc  rom_rule_macroF1  rom_rule_acc
+ 0.7x          0.880      0.881             0.833         0.833
+ 1.0x          0.871      0.871             0.820         0.820
+ 1.3x          0.869      0.869             0.821         0.821
+
+Camera viewpoint test on unseen_test (simulated depth noise from one camera):
+  view  model_macroF1  model_acc  rom_rule_macroF1  rom_rule_acc
+ 0 deg          0.798      0.804             0.828         0.828
+45 deg          0.809      0.814             0.825         0.825
+90 deg          0.811      0.815             0.821         0.821
+
+Saved /content/drive/MyDrive/DS5330_Project/results/model_training/run_0001/form_predictions.csv and 3 model files in /content/drive/MyDrive/DS5330_Project/results/model_training/run_0001

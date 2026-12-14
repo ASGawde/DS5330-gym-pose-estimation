@@ -1,0 +1,26 @@
+{
+  "commit": "a5b721f284d80799184c14c741c2cd6c491f6f88",
+  "evaluation_commit": "a5b721f284d80799184c14c741c2cd6c491f6f88",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "normalization": "masked_group_norm",
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "pandas": "2.2.3",
+  "counter_source": "20ac597f6fc75c8cc143ae5483560e49414307768bfadccfbb9a6144c9dfd544",
+  "form": {
+    "form_classifier_seed0.pt": "684b25e3ca552b76434a5f9409c084b76e026a17e75dae0b618cc09841861aa7",
+    "form_classifier_seed1.pt": "1aa0e0b6a350d9b788a15ff23ddff0b1df3d962392e2a9d43f1483b5a76e264d",
+    "form_classifier_seed2.pt": "609a61d90790c369fab1e701344703bf81bdf6a60f2cc1ba259d7d04bfa3fd2e"
+  },
+  "rom_thresholds": {
+    "squats": 58.1,
+    "pushups": 42.4,
+    "bicep_curls": 43.2,
+    "dumbbell_shoulder_press": 35.6,
+    "lunges": 55.2
+  }
+}

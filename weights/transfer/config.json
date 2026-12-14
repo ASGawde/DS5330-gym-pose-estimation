@@ -1,0 +1,23 @@
+{
+  "epochs": 20,
+  "batch": 32,
+  "block_lr": 0.0003,
+  "head_lr": 0.002,
+  "weight_decay": 0.01,
+  "cutoff": 0.5,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_commit": "a5b721f284d80799184c14c741c2cd6c491f6f88",
+  "form_hashes": {
+    "form_classifier_seed0.pt": "684b25e3ca552b76434a5f9409c084b76e026a17e75dae0b618cc09841861aa7",
+    "form_classifier_seed1.pt": "1aa0e0b6a350d9b788a15ff23ddff0b1df3d962392e2a9d43f1483b5a76e264d",
+    "form_classifier_seed2.pt": "609a61d90790c369fab1e701344703bf81bdf6a60f2cc1ba259d7d04bfa3fd2e"
+  },
+  "run": "run_0001",
+  "pose_sha256": "49500dcbb81b60e270f4b2410ae915eee289010c24177b4c72b1b540896a5510",
+  "torch_version": "2.14.1+cpu",
+  "device": "cpu"
+}

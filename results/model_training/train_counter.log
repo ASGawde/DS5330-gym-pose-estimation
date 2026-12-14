@@ -1,0 +1,99 @@
+Loading MM-Fit from /content/drive/MyDrive/DS5330_Project/data/mm-fit
+Sets: train 149, val 46, test 45, unseen_test 70
+
+Training model 1 of 3
+    epoch   0  train loss 3.433  val MAE 3.86
+    epoch  10  train loss 1.580  val MAE 1.60
+    epoch  20  train loss 0.804  val MAE 0.98
+    epoch  30  train loss 0.332  val MAE 0.55
+    epoch  40  train loss 0.112  val MAE 0.42
+    epoch  50  train loss 0.284  val MAE 0.19
+    epoch  60  train loss 0.194  val MAE 0.20
+    epoch  70  train loss 0.125  val MAE 0.64
+    epoch  80  train loss 0.100  val MAE 0.26
+    epoch  90  train loss 0.119  val MAE 0.18
+    epoch 100  train loss 0.088  val MAE 0.52
+    epoch 110  train loss 0.089  val MAE 0.24
+    epoch 120  train loss 0.087  val MAE 0.29
+    epoch 130  train loss 0.121  val MAE 0.44
+    best val MAE 0.17 at epoch 82
+    took 107s
+
+Training model 2 of 3
+    epoch   0  train loss 5.422  val MAE 3.90
+    epoch  10  train loss 1.321  val MAE 2.46
+    epoch  20  train loss 0.509  val MAE 0.54
+    epoch  30  train loss 0.254  val MAE 1.00
+    epoch  40  train loss 0.248  val MAE 0.51
+    epoch  50  train loss 0.294  val MAE 0.98
+    epoch  60  train loss 0.056  val MAE 0.50
+    epoch  70  train loss 0.055  val MAE 0.63
+    epoch  80  train loss 0.063  val MAE 0.74
+    epoch  90  train loss 0.057  val MAE 0.50
+    epoch 100  train loss 0.042  val MAE 0.65
+    epoch 110  train loss 0.037  val MAE 0.39
+    epoch 120  train loss 0.021  val MAE 0.54
+    epoch 130  train loss 0.024  val MAE 0.37
+    epoch 140  train loss 0.023  val MAE 0.38
+    epoch 150  train loss 0.008  val MAE 0.35
+    epoch 160  train loss 0.013  val MAE 0.33
+    epoch 170  train loss 0.020  val MAE 0.36
+    epoch 180  train loss 0.015  val MAE 0.39
+    epoch 190  train loss 0.009  val MAE 0.41
+    epoch 200  train loss 0.006  val MAE 0.38
+    epoch 210  train loss 0.007  val MAE 0.31
+    epoch 220  train loss 0.005  val MAE 0.32
+    epoch 230  train loss 0.005  val MAE 0.32
+    epoch 240  train loss 0.004  val MAE 0.32
+    best val MAE 0.30 at epoch 211
+    took 177s
+
+Training model 3 of 3
+    epoch   0  train loss 4.888  val MAE 3.74
+    epoch  10  train loss 2.345  val MAE 1.75
+    epoch  20  train loss 0.888  val MAE 2.04
+    epoch  30  train loss 0.297  val MAE 1.78
+    epoch  40  train loss 0.247  val MAE 1.28
+    epoch  50  train loss 0.175  val MAE 0.93
+    epoch  60  train loss 0.288  val MAE 0.98
+    epoch  70  train loss 0.095  val MAE 0.65
+    epoch  80  train loss 0.105  val MAE 0.88
+    epoch  90  train loss 0.078  val MAE 0.63
+    epoch 100  train loss 0.108  val MAE 0.61
+    epoch 110  train loss 0.062  val MAE 0.60
+    epoch 120  train loss 0.032  val MAE 0.57
+    epoch 130  train loss 0.066  val MAE 0.43
+    epoch 140  train loss 0.042  val MAE 0.58
+    epoch 150  train loss 0.036  val MAE 0.53
+    best val MAE 0.42 at epoch 106
+    took 108s
+
+Fitting peak-detection baseline on train sets...
+
+=== Set-level rep counting ===
+             model                           peaks                         
+               MAE off_by_one_acc exact_acc    MAE off_by_one_acc exact_acc
+split                                                                      
+val          0.196          0.935     0.913  0.000            1.0     1.000
+test         0.022          1.000     0.978  0.022            1.0     0.978
+unseen_test  0.114          0.986     0.900  0.086            1.0     0.914
+
+Unseen people (unseen_test), per exercise:
+                         model                           peaks                         
+                           MAE off_by_one_acc exact_acc    MAE off_by_one_acc exact_acc
+exercise                                                                               
+squats                   0.000          1.000     1.000  0.067            1.0     0.933
+pushups                  0.333          0.933     0.733  0.200            1.0     0.800
+dumbbell_shoulder_press  0.167          1.000     0.833  0.167            1.0     0.833
+lunges                   0.000          1.000     1.000  0.000            1.0     1.000
+bicep_curls              0.077          1.000     0.923  0.000            1.0     1.000
+
+Speed test on unseen_test (sets replayed slower / faster):
+       model                           peaks                         
+         MAE off_by_one_acc exact_acc    MAE off_by_one_acc exact_acc
+speed                                                                
+0.7x   0.171          0.986     0.843  0.371          0.914     0.829
+1.0x   0.114          0.986     0.900  0.086          1.000     0.914
+1.3x   0.243          0.943     0.829  0.214          0.986     0.814
+
+Saved /content/drive/MyDrive/DS5330_Project/results/model_training/run_0001/set_predictions.csv and 3 model files in /content/drive/MyDrive/DS5330_Project/results/model_training/run_0001

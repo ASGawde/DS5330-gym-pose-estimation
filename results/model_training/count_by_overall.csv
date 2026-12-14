@@ -1,0 +1,5 @@
+overall,method,sets,mae,rmse,exact_acc,within_one_acc
+all,always_10,100,0.12,0.5099019513592785,0.92,0.98
+all,threshold,100,1.27,3.2969683043669074,0.8,0.85
+all,peak,100,0.06,0.2449489742783178,0.94,1.0
+all,neural,100,0.09,0.33166247903553997,0.92,0.99

@@ -1,0 +1,8 @@
+{
+  "rep_counter_seed0.pt": "5baf70aa23417d24f0ea6137d001ac2edae1ce2614beb7cbc9949e8f10d7a1f4",
+  "rep_counter_seed1.pt": "fd7e87aeb4c5bfedfe9fe8537c4fc1b31b469e1deb12d4bc027a79479a64a08e",
+  "rep_counter_seed2.pt": "59b7e703e4ab4e900af793c55101badb2bae527d5a2f7241e059cb063b04568a",
+  "form_classifier_seed0.pt": "684b25e3ca552b76434a5f9409c084b76e026a17e75dae0b618cc09841861aa7",
+  "form_classifier_seed1.pt": "1aa0e0b6a350d9b788a15ff23ddff0b1df3d962392e2a9d43f1483b5a76e264d",
+  "form_classifier_seed2.pt": "609a61d90790c369fab1e701344703bf81bdf6a60f2cc1ba259d7d04bfa3fd2e"
+}

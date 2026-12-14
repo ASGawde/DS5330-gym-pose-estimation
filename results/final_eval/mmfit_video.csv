@@ -1,0 +1,11 @@
+split,set_id,exercise,true,tracked,pose_peak,rgb_peak,pose_threshold,rgb_threshold
+test,w09_0,squats,10,1.0,10,10,10,10
+test,w09_3,pushups,10,1.0,10,10,10,0
+test,w09_6,dumbbell_shoulder_press,10,1.0,10,10,10,1
+test,w09_9,lunges,10,1.0,10,10,10,10
+test,w09_21,bicep_curls,14,1.0,14,14,14,0
+unseen_test,w05_0,squats,10,1.0,10,10,10,9
+unseen_test,w05_3,pushups,10,1.0,10,10,0,0
+unseen_test,w05_6,dumbbell_shoulder_press,9,1.0,9,9,9,0
+unseen_test,w05_9,lunges,10,1.0,10,10,10,10
+unseen_test,w05_21,bicep_curls,10,1.0,10,10,10,0
