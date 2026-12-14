@@ -68,8 +68,8 @@ def plot_inference(name, angles, dips, reps, density=None, frozen=None, tuned=No
     navy, teal, orange = "#193451", "#00796F", "#B7481C"
     seconds = np.arange(len(angles)) / FPS
     neural = density is not None
-    fig = Figure(figsize=(11, 9 if neural else 5.5), layout="constrained")
-    axes = fig.subplots(4 if neural else 2)
+    fig = Figure(figsize=(11, 7.5 if neural else 5.5), layout="constrained")
+    axes = fig.subplots(3 if neural else 2)
     view = reps["view"].iloc[0].title()
     heading = f"{view} view   /   {len(reps)} attempts   /   Peak count {len(dips)}"
     if neural:
@@ -93,15 +93,7 @@ def plot_inference(name, angles, dips, reps, density=None, frozen=None, tuned=No
     angle.set_ylabel("Knee angle (°)")
     angle.margins(y=0.15)
 
-    if neural:
-        contribution = axes[1]
-        title(contribution, "The counting CNN assigns a fraction of a repetition to each frame")
-        contribution.fill_between(seconds, density, color=orange, alpha=0.16)
-        contribution.plot(seconds, density, color=orange, lw=1.5)
-        contribution.set_ylabel("Reps per frame")
-        contribution.set_ylim(bottom=0)
-
-    counts = axes[2 if neural else 1]
+    counts = axes[1]
     title(counts, "Running count")
     # Step at each detected dip and at the end of each judge interval.
     frames = np.arange(len(angles) + 1)
@@ -118,7 +110,7 @@ def plot_inference(name, angles, dips, reps, density=None, frozen=None, tuned=No
     counts.legend(loc="upper left", frameon=False, ncol=3, fontsize=9)
 
     if neural:
-        form = axes[3]
+        form = axes[2]
         title(form, "Form scores by attempt   /   Shading marks judge rejections")
         numbers = reps.attempt.to_numpy()
         for number in numbers[reps.judge.to_numpy(dtype=bool)]:
